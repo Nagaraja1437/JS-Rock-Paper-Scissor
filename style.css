@@ -1,0 +1,119 @@
+/* Base (mobile) styles. Media queries live in responsive.css. */
+:root {
+  --bg: #14132b;
+  --panel: #232146;
+  --text: #f4f2ff;
+  --muted: #b9b5dd;
+  --accent: #ffcc4d;
+  --win: #6ee7a0;
+  --loss: #ff8b94;
+  --draw: #8ecbff;
+  --radius: 0.9rem;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0 auto;
+  max-width: 64rem;
+  padding: 1rem;
+  background: var(--bg);
+  color: var(--text);
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+
+[hidden] { display: none !important; }
+
+header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem; }
+h1 { margin: 0; font-size: 1.4rem; color: var(--accent); }
+h2 { font-size: 1.1rem; margin: 0.5rem 0; }
+
+nav { display: flex; gap: 0.5rem; }
+nav a { color: var(--text); padding: 0.4rem 0.9rem; border-radius: 2rem; text-decoration: none; }
+nav a[aria-current] { background: var(--panel); }
+
+.settings { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin: 1rem 0; }
+.settings label { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.85rem; color: var(--muted); }
+.settings .toggle { flex-direction: row; align-items: center; align-self: end; min-height: 2.75rem; }
+
+input[type="text"], select {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid #4b487d;
+  border-radius: 0.5rem;
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+}
+
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.round-info, .hint { color: var(--muted); text-align: center; font-size: 0.9rem; }
+
+.arena { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+.side { background: var(--panel); border-radius: var(--radius); padding: 0.75rem; text-align: center; min-width: 0; }
+.side h2 { margin: 0; overflow-wrap: anywhere; }
+.score { margin: 0; font-size: 2rem; font-weight: 700; color: var(--accent); }
+.hand { margin: 0.25rem 0; font-size: 4rem; line-height: 1.3; }
+
+.counting .hand { animation: shake 0.45s ease-in-out infinite; }
+
+@keyframes shake {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(-1rem) rotate(-12deg); }
+}
+
+.banner { text-align: center; font-size: 1.3rem; font-weight: 700; min-height: 2rem; }
+.banner.win, li.win { --tone: var(--win); }
+.banner.loss, li.loss { --tone: var(--loss); }
+.banner.draw, li.draw { --tone: var(--draw); }
+.banner.win, .banner.loss, .banner.draw { color: var(--tone); animation: pop 0.3s ease-out; }
+
+@keyframes pop {
+  from { transform: scale(0.7); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+
+button { font: inherit; cursor: pointer; border-radius: var(--radius); }
+button:disabled { cursor: wait; opacity: 0.55; }
+
+.choice {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.75rem 0.25rem;
+  background: var(--panel);
+  color: var(--text);
+  border: 2px solid transparent;
+  transition: transform 0.15s, border-color 0.15s;
+}
+.choice span { font-size: 2rem; }
+.choice:hover:not(:disabled) { transform: translateY(-3px); }
+.choice[aria-pressed="true"] { border-color: var(--accent); }
+
+kbd { font-size: 0.75rem; border: 1px solid var(--muted); border-radius: 0.25rem; padding: 0 0.35rem; }
+
+.primary { display: block; margin: 1rem auto; padding: 0.7rem 1.5rem; border: 0; background: var(--accent); color: #221a00; font-weight: 700; }
+
+.log { list-style: none; padding: 0; display: grid; gap: 0.5rem; }
+.log li { background: var(--panel); border-left: 0.3rem solid var(--tone); border-radius: 0.4rem; padding: 0.5rem 0.75rem; }
+.log small { display: block; color: var(--muted); }
+
+.end { text-align: center; }
+.end .log { text-align: left; }
+
+.summary { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+.card { background: var(--panel); border-radius: var(--radius); padding: 0.75rem; }
+.card dt { color: var(--muted); font-size: 0.85rem; }
+.card dd { margin: 0; font-size: 1.6rem; font-weight: 700; }
+
+.distribution { list-style: none; padding: 0; display: grid; gap: 0.75rem; }
+.distribution progress { display: block; width: 100%; height: 0.9rem; accent-color: var(--accent); }
+
+footer { text-align: center; color: var(--muted); font-size: 0.8rem; margin-top: 2rem; }
+
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
