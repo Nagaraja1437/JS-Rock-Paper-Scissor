@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rock Paper Scissors</title>
+  <link rel="icon" href="./assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/responsive.css">
+  <script src="./js/game.js" defer></script>
+  <script src="./js/ai.js" defer></script>
+  <script src="./js/storage.js" defer></script>
+  <script src="./js/sound.js" defer></script>
+  <script src="./js/ui.js" defer></script>
+  <script src="./js/app.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>Rock Paper Scissors</h1>
+    <nav aria-label="Main">
+      <a href="./index.html" aria-current="page">Play</a>
+      <a href="./pages/stats.html">Stats</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="settings" aria-label="Settings">
+      <label>Name
+        <input id="name" class="setting" type="text" maxlength="20" placeholder="Your name" autocomplete="off">
+      </label>
+      <label>Difficulty
+        <select id="difficulty" class="setting">
+          <option value="easy">Easy</option>
+          <option value="medium">Medium</option>
+          <option value="hard">Hard</option>
+        </select>
+      </label>
+      <label>Match
+        <select id="best-of" class="setting">
+          <option value="3">Best of 3</option>
+          <option value="5">Best of 5</option>
+          <option value="7">Best of 7</option>
+        </select>
+      </label>
+      <label class="toggle"><input id="sound" class="setting" type="checkbox"> Sound</label>
+    </section>
+
+    <div class="game">
+      <section id="play-screen" aria-label="Play">
+        <p id="round-info" class="round-info"></p>
+        <div id="arena" class="arena">
+          <div class="side">
+            <h2 id="my-name">You</h2>
+            <p id="my-score" class="score">0</p>
+            <p id="my-hand" class="hand" aria-hidden="true">❔</p>
+          </div>
+          <div class="side">
+            <h2>Computer</h2>
+            <p id="ai-score" class="score">0</p>
+            <p id="ai-hand" class="hand" aria-hidden="true">❔</p>
+          </div>
+        </div>
+        <p id="banner" class="banner">Choose your move</p>
+
+        <div class="choices">
+          <button type="button" class="choice" data-move="rock" aria-pressed="false" aria-keyshortcuts="R">
+            <span aria-hidden="true">✊</span> Rock <kbd>R</kbd>
+          </button>
+          <button type="button" class="choice" data-move="paper" aria-pressed="false" aria-keyshortcuts="P">
+            <span aria-hidden="true">✋</span> Paper <kbd>P</kbd>
+          </button>
+          <button type="button" class="choice" data-move="scissors" aria-pressed="false" aria-keyshortcuts="S">
+            <span aria-hidden="true">✌️</span> Scissors <kbd>S</kbd>
+          </button>
+        </div>
+        <p class="hint">Click a move, or press R, P or S and then Enter.</p>
+
+        <h2>Round log</h2>
+        <ol id="log" class="log" reversed></ol>
+      </section>
+
+      <section id="end-screen" class="end" aria-labelledby="end-title" hidden>
+        <h2 id="end-title"></h2>
+        <p id="end-tally"></p>
+        <ol id="end-rounds" class="log"></ol>
+        <button type="button" id="play-again" class="primary">Play again</button>
+      </section>
+    </div>
+
+    <p id="announcer" class="visually-hidden" aria-live="polite"></p>
+  </main>
+
+  <footer><p>Your stats are saved only in this browser.</p></footer>
+</body>
+</html>
