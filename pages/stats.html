@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stats · Rock Paper Scissors</title>
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <script src="../js/game.js" defer></script>
+  <script src="../js/ai.js" defer></script>
+  <script src="../js/storage.js" defer></script>
+  <script src="../js/ui.js" defer></script>
+  <script src="../js/stats-page.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>Your statistics</h1>
+    <nav aria-label="Main">
+      <a href="../index.html">Play</a>
+      <a href="./stats.html" aria-current="page">Stats</a>
+    </nav>
+  </header>
+
+  <main>
+    <section aria-label="Summary">
+      <dl id="summary" class="summary"></dl>
+      <p id="accuracy-note" class="hint"></p>
+    </section>
+    <section aria-labelledby="moves-title">
+      <h2 id="moves-title">Your move distribution</h2>
+      <ul id="distribution" class="distribution"></ul>
+    </section>
+    <button type="button" id="reset" class="primary">Reset statistics</button>
+  </main>
+
+  <footer><p>Your stats are saved only in this browser.</p></footer>
+</body>
+</html>
